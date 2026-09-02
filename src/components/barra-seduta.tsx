@@ -4,7 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DURATA_SEDUTA, SLOT, useSeduta } from "@/lib/seduta";
 
-/** barra fissa in basso: quanti esercizi, quanti minuti, quali fasi mancano */
+/**
+ * Barra fissa in basso. Deve rispondere a due domande sole, a colpo d'occhio:
+ * quanto sono lungo, e quali fasi mi mancano ancora.
+ *
+ * Prima erano due barrette colorate senza etichetta e non si capiva cosa
+ * fossero. Ora i minuti sono scritti a parole e le fasi sono cinque pallini
+ * numerati, pieni se hanno almeno un esercizio.
+ */
 export function BarraSeduta() {
   const { seduta, pronta, minutiTotali, perSlot } = useSeduta();
   const percorso = usePathname();
@@ -15,41 +22,85 @@ export function BarraSeduta() {
   const pieno = Math.min(100, (minutiTotali / DURATA_SEDUTA) * 100);
   const sforato = minutiTotali > DURATA_SEDUTA;
 
+  // la 5a fase non ha esercizi a catalogo: non ha senso segnalarla come vuota
+  const mancanti = SLOT.filter(
+    (s) => s.accetta.length > 0 && perSlot(s.id).length === 0,
+  );
+
+  const avviso = sforato
+    ? `sfori di ${minutiTotali - DURATA_SEDUTA}′`
+    : mancanti.length === 0
+      ? "tutte le fasi coperte"
+      : mancanti.length === 1
+        ? `manca la fase ${mancanti[0].n}, ${mancanti[0].breve.toLowerCase()}`
+        : `mancano ${mancanti.length} fasi`;
+
   return (
     <div className="no-stampa fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
         <div className="min-w-0 flex-1">
-          <div className="flex items-baseline gap-2">
+          <div className="flex flex-wrap items-baseline gap-x-2">
             <span className="titolo text-[17px] font-semibold">
               {seduta.voci.length}{" "}
               {seduta.voci.length === 1 ? "esercizio" : "esercizi"}
             </span>
+            <span className="text-[14px] text-muted-foreground">
+              <span
+                className={`cifre ${sforato ? "text-destructive" : "text-foreground"}`}
+              >
+                {minutiTotali}′
+              </span>{" "}
+              di <span className="cifre">{DURATA_SEDUTA}′</span>
+            </span>
             <span
-              className={`cifre text-[15px] ${sforato ? "text-red-600" : "text-muted-foreground"}`}
+              className={`truncate text-[13px] ${
+                sforato ? "text-destructive" : "text-muted-foreground"
+              }`}
             >
-              {minutiTotali}′ / {DURATA_SEDUTA}′
+              · {avviso}
             </span>
           </div>
 
-          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-border">
+          <div
+            role="progressbar"
+            aria-valuenow={minutiTotali}
+            aria-valuemin={0}
+            aria-valuemax={DURATA_SEDUTA}
+            aria-label="Minuti occupati dalla seduta"
+            className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-border"
+          >
             <div
               className={`h-full rounded-full transition-all ${
-                sforato ? "bg-red-500" : "bg-primary"
+                sforato ? "bg-destructive" : "bg-primary"
               }`}
               style={{ width: `${pieno}%` }}
             />
           </div>
+        </div>
 
-          <div className="mt-1.5 flex gap-1">
-            {SLOT.map((s) => (
-              <span
-                key={s.id}
-                title={`${s.label}: ${perSlot(s.id).length} esercizi`}
-                className={`h-1.5 flex-1 rounded-full ${
-                  perSlot(s.id).length ? s.pieno : "bg-border"
-                }`}
-              />
-            ))}
+        <div className="hidden shrink-0 items-center gap-2 sm:flex">
+          <span className="etichetta">Fasi</span>
+          <div className="flex gap-1">
+            {SLOT.map((s) => {
+              const n = perSlot(s.id).length;
+              return (
+                <span
+                  key={s.id}
+                  title={`${s.n}. ${s.label} — ${
+                    n === 0
+                      ? "vuota"
+                      : `${n} ${n === 1 ? "esercizio" : "esercizi"}`
+                  }`}
+                  className={`cifre grid h-6 w-6 place-items-center rounded-full text-[12px] ${
+                    n > 0
+                      ? `${s.pieno} text-white`
+                      : "border border-border text-muted-foreground"
+                  }`}
+                >
+                  {s.n}
+                </span>
+              );
+            })}
           </div>
         </div>
 
