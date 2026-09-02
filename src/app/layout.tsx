@@ -1,8 +1,23 @@
 import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import { SedutaProvider } from "@/lib/seduta";
 import { Intestazione } from "@/components/intestazione";
 import { BarraSeduta } from "@/components/barra-seduta";
+
+const testo = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--carattere-testo",
+});
+
+/* il mono serve ai numeri — minuti, numero di fase, totali — cosi' le cifre
+   restano incolonnate e non ballano quando cambiano */
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--carattere-mono",
+});
 
 export const metadata: Metadata = {
   title: "AllenareFacile — esercizi e sedute di allenamento",
@@ -11,7 +26,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14804a",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf6" },
+    { media: "(prefers-color-scheme: dark)", color: "#070d0a" },
+  ],
 };
 
 export default function RootLayout({
@@ -20,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="it">
+    <html lang="it" className={`${testo.variable} ${mono.variable}`}>
       <body className="antialiased">
         <SedutaProvider>
           <Intestazione />

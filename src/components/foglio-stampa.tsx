@@ -32,11 +32,11 @@ function Campo({
   valore: string;
 }) {
   return (
-    <div className="border border-stone-300 px-2.5 py-1.5">
-      <div className="text-[9px] font-bold tracking-wider text-stone-500 uppercase">
+    <div className="border border-border px-2.5 py-1.5">
+      <div className="etichetta text-[9px]">
         {etichetta}
       </div>
-      <div className="mt-0.5 text-[13px] font-medium text-stone-900">
+      <div className="mt-0.5 text-[13px] font-semibold text-foreground">
         {valore || "—"}
       </div>
     </div>
@@ -57,12 +57,12 @@ export function Foglio({ schede }: { schede: Record<string, SchedaStampa> }) {
   if (seduta.voci.length === 0) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <p className="text-lg font-semibold text-stone-800">
+        <p className="text-lg font-semibold text-foreground">
           Non c&apos;e&apos; niente da stampare
         </p>
         <Link
           href="/"
-          className="mt-4 inline-block rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white"
+          className="mt-4 inline-block rounded-2xl bg-foreground px-4 py-2.5 text-sm font-semibold text-primary-foreground"
         >
           Vai al catalogo
         </Link>
@@ -75,17 +75,17 @@ export function Foglio({ schede }: { schede: Record<string, SchedaStampa> }) {
       <div className="no-stampa mb-5 flex flex-wrap items-center gap-3">
         <Link
           href="/allenamento"
-          className="text-sm font-medium text-stone-500 hover:text-stone-900"
+          className="text-sm font-medium text-muted-foreground hover:text-foreground"
         >
           ← Torna alla seduta
         </Link>
 
-        <label className="ml-auto flex items-center gap-2 text-sm text-stone-600">
+        <label className="ml-auto flex items-center gap-2 text-sm text-muted-foreground">
           <input
             type="checkbox"
             checked={conSchemi}
             onChange={(e) => setConSchemi(e.target.checked)}
-            className="accent-campo-600"
+            className="accent-primary"
           />
           Stampa anche gli schemi
         </label>
@@ -93,24 +93,24 @@ export function Foglio({ schede }: { schede: Record<string, SchedaStampa> }) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-lg bg-campo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-campo-700"
+          className="rounded-2xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
         >
           Stampa
         </button>
       </div>
 
-      <article className="foglio mx-auto max-w-3xl border border-stone-200 bg-white p-8 shadow-sm">
-        <header className="mb-4 flex items-baseline justify-between border-b-2 border-stone-900 pb-2">
-          <h1 className="text-lg font-bold tracking-tight text-stone-900 uppercase">
+      <article className="foglio mx-auto max-w-3xl border border-border bg-card p-8 shadow-sm">
+        <header className="mb-4 flex items-baseline justify-between border-b-2 border-foreground pb-2">
+          <h1 className="titolo text-[22px] font-bold tracking-wide uppercase">
             Unita&apos; di allenamento
           </h1>
-          <span className="text-[11px] font-medium text-stone-500">
+          <span className="text-[11px] font-medium text-muted-foreground">
             AllenareFacile
           </span>
         </header>
 
         {seduta.titolo && (
-          <p className="mb-3 text-xl font-bold text-stone-900">
+          <p className="titolo mb-3 text-[26px] leading-none font-bold">
             {seduta.titolo}
           </p>
         )}
@@ -147,26 +147,26 @@ export function Foglio({ schede }: { schede: Record<string, SchedaStampa> }) {
             return (
               <section
                 key={s.id}
-                className="blocco-fase border border-stone-300"
+                className="blocco-fase border border-border"
               >
-                <div className="flex items-baseline gap-2 border-b border-stone-300 bg-stone-50 px-2.5 py-1.5">
-                  <span className="text-[10px] font-bold text-stone-500">
+                <div className="flex items-baseline gap-2 border-b border-border bg-muted px-2.5 py-1.5">
+                  <span className="cifre text-[12px] text-muted-foreground">
                     {s.n}
                   </span>
-                  <h2 className="text-[12px] font-bold tracking-wide text-stone-900 uppercase">
+                  <h2 className="titolo text-[14px] font-semibold tracking-wide uppercase">
                     {s.label}
                   </h2>
-                  <span className="ml-auto text-[11px] font-semibold text-stone-600">
+                  <span className="cifre ml-auto text-[13px]">
                     {minuti > 0 ? `${minuti}′` : `~${s.minutiTipo}′`}
                   </span>
                 </div>
 
                 {voci.length === 0 ? (
-                  <p className="px-2.5 py-3 text-[12px] text-stone-400 italic">
+                  <p className="px-2.5 py-3 text-[12px] text-muted-foreground italic">
                     Partita libera / defaticamento.
                   </p>
                 ) : (
-                  <div className="divide-y divide-stone-200">
+                  <div className="divide-y divide-border">
                     {voci.map((v) => {
                       const sc = schede[v.esercizioId];
                       if (!sc) return null;
@@ -180,30 +180,30 @@ export function Foglio({ schede }: { schede: Record<string, SchedaStampa> }) {
                             <img
                               src={sc.schema}
                               alt=""
-                              className="h-28 w-36 shrink-0 rounded border border-stone-200 object-cover object-top"
+                              className="h-28 w-36 shrink-0 rounded border border-border object-cover object-top"
                             />
                           )}
                           <div className="min-w-0 flex-1">
                             <div className="flex items-baseline gap-2">
-                              <h3 className="text-[13px] font-bold text-stone-900">
+                              <h3 className="titolo text-[16px] font-semibold">
                                 {sc.titolo}
                               </h3>
-                              <span className="ml-auto shrink-0 text-[11px] font-semibold text-stone-600">
+                              <span className="cifre ml-auto shrink-0 text-[13px]">
                                 {v.durata}′
                               </span>
                             </div>
                             {sc.obiettivo && (
-                              <p className="mt-0.5 text-[11px] text-stone-500">
+                              <p className="mt-0.5 text-[11px] text-muted-foreground">
                                 {sc.obiettivo.replace(/\s+/g, " ").slice(0, 140)}
                               </p>
                             )}
                             {sc.svolgimento && (
-                              <p className="mt-1 text-[11.5px] leading-snug text-stone-700">
+                              <p className="mt-1 text-[11.5px] leading-snug text-foreground">
                                 {sc.svolgimento.replace(/\s+/g, " ")}
                               </p>
                             )}
                             {sc.materiali.length > 0 && (
-                              <p className="mt-1 text-[10.5px] text-stone-400">
+                              <p className="mt-1 text-[10.5px] text-muted-foreground">
                                 Materiale: {sc.materiali.join(", ")}
                               </p>
                             )}
@@ -218,16 +218,16 @@ export function Foglio({ schede }: { schede: Record<string, SchedaStampa> }) {
           })}
         </div>
 
-        <section className="blocco-fase mt-3 border border-stone-300">
-          <div className="border-b border-stone-300 bg-stone-50 px-2.5 py-1.5 text-[12px] font-bold tracking-wide text-stone-900 uppercase">
+        <section className="blocco-fase mt-3 border border-border">
+          <div className="border-b border-border bg-muted px-2.5 py-1.5 text-[12px] font-bold tracking-wide text-foreground uppercase">
             Osservazioni
           </div>
-          <p className="min-h-16 px-2.5 py-2 text-[12px] whitespace-pre-line text-stone-700">
+          <p className="min-h-16 px-2.5 py-2 text-[12px] whitespace-pre-line text-foreground">
             {seduta.note}
           </p>
         </section>
 
-        <footer className="mt-4 border-t border-stone-200 pt-2 text-[9px] text-stone-400">
+        <footer className="mt-4 border-t border-border pt-2 text-[9px] text-muted-foreground">
           Esercizi tratti dalle dispense del corso allenatori CSI. Uso personale.
         </footer>
       </article>

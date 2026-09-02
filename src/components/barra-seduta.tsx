@@ -16,27 +16,25 @@ export function BarraSeduta() {
   const sforato = minutiTotali > DURATA_SEDUTA;
 
   return (
-    <div className="no-stampa fixed inset-x-0 bottom-0 z-40 border-t border-stone-200 bg-white/95 backdrop-blur">
+    <div className="no-stampa fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2">
-            <span className="text-sm font-semibold text-stone-900">
+            <span className="titolo text-[17px] font-semibold">
               {seduta.voci.length}{" "}
               {seduta.voci.length === 1 ? "esercizio" : "esercizi"}
             </span>
             <span
-              className={`text-sm font-medium ${
-                sforato ? "text-red-600" : "text-stone-500"
-              }`}
+              className={`cifre text-[15px] ${sforato ? "text-red-600" : "text-muted-foreground"}`}
             >
               {minutiTotali}′ / {DURATA_SEDUTA}′
             </span>
           </div>
 
-          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-200">
+          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-border">
             <div
               className={`h-full rounded-full transition-all ${
-                sforato ? "bg-red-500" : "bg-campo-600"
+                sforato ? "bg-red-500" : "bg-primary"
               }`}
               style={{ width: `${pieno}%` }}
             />
@@ -48,7 +46,7 @@ export function BarraSeduta() {
                 key={s.id}
                 title={`${s.label}: ${perSlot(s.id).length} esercizi`}
                 className={`h-1.5 flex-1 rounded-full ${
-                  perSlot(s.id).length ? s.pieno : "bg-stone-200"
+                  perSlot(s.id).length ? s.pieno : "bg-border"
                 }`}
               />
             ))}
@@ -57,7 +55,7 @@ export function BarraSeduta() {
 
         <Link
           href="/allenamento"
-          className="shrink-0 rounded-lg bg-campo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-campo-700"
+          className="titolo shrink-0 rounded-xl bg-primary px-5 py-2.5 text-[15px] font-semibold tracking-wide text-primary-foreground uppercase transition hover:bg-primary/90"
         >
           Vai alla seduta
         </Link>

@@ -23,7 +23,9 @@ export const esercizioDi = (id: string) => perId.get(id);
 const senzaAccenti = (s: string) =>
   s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
-/** versione leggera mandata al browser: senza il testo integrale delle slide */
+export type SezioneScheda = { titolo: string; testo: string };
+
+/** quello che arriva al browser: tutto il testo utile, niente slide grezze */
 export type EsercizioLista = {
   id: string;
   titolo: string;
@@ -38,11 +40,17 @@ export type EsercizioLista = {
   materiali: Materiale[];
   obiettivi: string[];
   schema: string;
-  indice: string;
+  sezioni: SezioneScheda[];
 };
 
 export function perLista(e: Esercizio): EsercizioLista {
   const testo = (e.svolgimento ?? e.obiettivo ?? "").replace(/\s+/g, " ").trim();
+  const sezioni: SezioneScheda[] = [
+    { titolo: "Obiettivo", testo: e.obiettivo ?? "" },
+    { titolo: "Svolgimento", testo: e.svolgimento ?? "" },
+    { titolo: "Varianti", testo: e.varianti ?? "" },
+  ].filter((s) => s.testo.trim());
+
   return {
     id: e.id,
     titolo: e.titolo,
@@ -57,10 +65,15 @@ export function perLista(e: Esercizio): EsercizioLista {
     materiali: e.materiali,
     obiettivi: e.obiettivi,
     schema: e.schema,
-    indice: senzaAccenti(
-      `${e.titolo} ${e.obiettivo ?? ""} ${e.svolgimento ?? ""} ${e.varianti ?? ""}`,
-    ),
+    sezioni,
   };
+}
+
+/** testo su cui cerca la casella di ricerca, calcolato una volta sola */
+export function indiceRicerca(e: EsercizioLista) {
+  return senzaAccenti(
+    `${e.titolo} ${e.sezioni.map((s) => s.testo).join(" ")}`,
+  );
 }
 
 export const CATALOGO: EsercizioLista[] = tutti
@@ -85,7 +98,11 @@ export const FILTRI_VUOTI: Filtri = {
   cerca: "",
 };
 
-export function filtra(esercizi: EsercizioLista[], f: Filtri): EsercizioLista[] {
+export function filtra(
+  esercizi: EsercizioLista[],
+  f: Filtri,
+  indici?: Map<string, string>,
+): EsercizioLista[] {
   return esercizi.filter((e) => {
     if (f.slot) {
       const slot = SLOT.find((s) => s.id === f.slot);
@@ -106,7 +123,8 @@ export function filtra(esercizi: EsercizioLista[], f: Filtri): EsercizioLista[] 
     if (f.obiettivo && !e.obiettivi.includes(f.obiettivo)) return false;
 
     if (f.cerca.trim()) {
-      if (!e.indice.includes(senzaAccenti(f.cerca.trim()))) return false;
+      const testo = indici?.get(e.id) ?? indiceRicerca(e);
+      if (!testo.includes(senzaAccenti(f.cerca.trim()))) return false;
     }
     return true;
   });

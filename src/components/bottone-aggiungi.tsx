@@ -13,10 +13,10 @@ export function BottoneAggiungi({ id, fase }: { id: string; fase: FaseId }) {
       type="button"
       onClick={() => (dentro ? rimuovi(id) : aggiungi(id, slotPredefinito(fase)))}
       aria-pressed={dentro}
-      className={`w-full rounded-lg px-4 py-3 text-sm font-semibold transition ${
+      className={`w-full rounded-2xl px-4 py-3 text-sm font-semibold transition ${
         dentro
-          ? "bg-campo-100 text-campo-800 hover:bg-red-50 hover:text-red-700"
-          : "bg-stone-900 text-white hover:bg-campo-700"
+          ? "bg-accent text-primary hover:bg-red-50 hover:text-red-700"
+          : "bg-foreground text-primary-foreground hover:bg-primary/90"
       }`}
     >
       {dentro ? "✓ Nella seduta — togli" : "+ Aggiungi alla seduta"}

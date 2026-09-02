@@ -1,36 +1,303 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  --color-campo-50: #f0fdf4;
-  --color-campo-100: #dcfce7;
-  --color-campo-600: #14804a;
-  --color-campo-700: #0f6139;
-  --color-campo-800: #0c4c2d;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --card: hsl(0, 0%, 100%);
+  --ring: hsl(142, 76%, 36%);
+  --input: hsl(150, 20%, 90%);
+  --muted: hsl(45, 20%, 94%);
+  --accent: hsl(142, 70%, 92%);
+  --border: hsl(150, 20%, 90%);
+  --radius: 1.25rem;
+  --chart-1: hsl(142, 76%, 36%);
+  --chart-2: hsl(48, 96%, 53%);
+  --chart-3: hsl(150, 60%, 15%);
+  --chart-4: hsl(200, 80%, 50%);
+  --chart-5: hsl(25, 95%, 60%);
+  --popover: hsl(0, 0%, 100%);
+  --primary: hsl(142, 76%, 36%);
+  --sidebar: hsl(150, 30%, 12%);
+  --spacing: 0.25rem;
+  --font-mono: JetBrains Mono, monospace;
+  --font-sans: Outfit, system-ui, sans-serif;
+  --secondary: hsl(48, 96%, 53%);
+  --background: hsl(45, 30%, 98%);
+  --font-serif: Georgia, serif;
+  --foreground: hsl(150, 60%, 5%);
+  --destructive: hsl(0, 84%, 60%);
+  --shadow-blur: 30px;
+  --shadow-color: hsl(142, 76%, 10%);
+  --sidebar-ring: hsl(142, 76%, 36%);
+  --shadow-spread: 0px;
+  --letter-spacing: -0.03em;
+  --shadow-opacity: 0.1;
+  --sidebar-accent: hsl(150, 30%, 18%);
+  --sidebar-border: hsl(150, 30%, 20%);
+  --card-foreground: hsl(150, 60%, 5%);
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 10px;
+  --sidebar-primary: hsl(142, 76%, 36%);
+  --muted-foreground: hsl(150, 10%, 40%);
+  --accent-foreground: hsl(142, 76%, 30%);
+  --popover-foreground: hsl(150, 60%, 5%);
+  --primary-foreground: hsl(45, 30%, 98%);
+  --sidebar-foreground: hsl(45, 30%, 98%);
+  --secondary-foreground: hsl(150, 60%, 5%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --sidebar-accent-foreground: hsl(48, 96%, 53%);
+  --sidebar-primary-foreground: hsl(45, 30%, 98%);
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
+.dark {
+  --card: hsl(150, 30%, 6%);
+  --ring: hsl(142, 70%, 50%);
+  --input: hsl(150, 20%, 15%);
+  --muted: hsl(150, 20%, 12%);
+  --accent: hsl(142, 50%, 15%);
+  --border: hsl(150, 20%, 15%);
+  --radius: 1.25rem;
+  --chart-1: hsl(142, 70%, 50%);
+  --chart-2: hsl(48, 90%, 55%);
+  --chart-3: hsl(190, 80%, 60%);
+  --chart-4: hsl(280, 70%, 65%);
+  --chart-5: hsl(10, 85%, 60%);
+  --popover: hsl(150, 30%, 5%);
+  --primary: hsl(142, 70%, 50%);
+  --sidebar: hsl(150, 40%, 2%);
+  --spacing: 0.25rem;
+  --font-mono: JetBrains Mono, monospace;
+  --font-sans: Outfit, system-ui, sans-serif;
+  --secondary: hsl(48, 90%, 55%);
+  --background: hsl(150, 30%, 3%);
+  --font-serif: Georgia, serif;
+  --foreground: hsl(45, 20%, 95%);
+  --destructive: hsl(0, 80%, 50%);
+  --shadow-blur: 50px;
+  --shadow-color: hsl(0, 0%, 0%);
+  --sidebar-ring: hsl(142, 70%, 50%);
+  --shadow-spread: -10px;
+  --letter-spacing: -0.02em;
+  --shadow-opacity: 0.6;
+  --sidebar-accent: hsl(150, 30%, 10%);
+  --sidebar-border: hsl(150, 20%, 12%);
+  --card-foreground: hsl(45, 20%, 95%);
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 25px;
+  --sidebar-primary: hsl(142, 70%, 50%);
+  --muted-foreground: hsl(150, 10%, 70%);
+  --accent-foreground: hsl(142, 70%, 50%);
+  --popover-foreground: hsl(45, 20%, 95%);
+  --primary-foreground: hsl(150, 30%, 3%);
+  --sidebar-foreground: hsl(45, 20%, 95%);
+  --secondary-foreground: hsl(150, 30%, 3%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent-foreground: hsl(48, 90%, 55%);
+  --sidebar-primary-foreground: hsl(150, 30%, 3%);
 }
 
-body {
-  background: #fafaf9;
-  color: #1c1917;
+/* Stesso blocco di .dark, applicato quando e' il sistema a chiedere il tema
+   scuro. E' una copia: se si aggiornano i token sopra vanno aggiornati anche
+   qui. Si fa in CSS e non in JS perche' un <script> nel layout viene sollevato
+   da Next fuori dall'albero e rompe l'idratazione. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --card: hsl(150, 30%, 6%);
+    --ring: hsl(142, 70%, 50%);
+    --input: hsl(150, 20%, 15%);
+    --muted: hsl(150, 20%, 12%);
+    --accent: hsl(142, 50%, 15%);
+    --border: hsl(150, 20%, 15%);
+    --radius: 1.25rem;
+    --chart-1: hsl(142, 70%, 50%);
+    --chart-2: hsl(48, 90%, 55%);
+    --chart-3: hsl(190, 80%, 60%);
+    --chart-4: hsl(280, 70%, 65%);
+    --chart-5: hsl(10, 85%, 60%);
+    --popover: hsl(150, 30%, 5%);
+    --primary: hsl(142, 70%, 50%);
+    --sidebar: hsl(150, 40%, 2%);
+    --spacing: 0.25rem;
+    --font-mono: JetBrains Mono, monospace;
+    --font-sans: Outfit, system-ui, sans-serif;
+    --secondary: hsl(48, 90%, 55%);
+    --background: hsl(150, 30%, 3%);
+    --font-serif: Georgia, serif;
+    --foreground: hsl(45, 20%, 95%);
+    --destructive: hsl(0, 80%, 50%);
+    --shadow-blur: 50px;
+    --shadow-color: hsl(0, 0%, 0%);
+    --sidebar-ring: hsl(142, 70%, 50%);
+    --shadow-spread: -10px;
+    --letter-spacing: -0.02em;
+    --shadow-opacity: 0.6;
+    --sidebar-accent: hsl(150, 30%, 10%);
+    --sidebar-border: hsl(150, 20%, 12%);
+    --card-foreground: hsl(45, 20%, 95%);
+    --shadow-offset-x: 0px;
+    --shadow-offset-y: 25px;
+    --sidebar-primary: hsl(142, 70%, 50%);
+    --muted-foreground: hsl(150, 10%, 70%);
+    --accent-foreground: hsl(142, 70%, 50%);
+    --popover-foreground: hsl(45, 20%, 95%);
+    --primary-foreground: hsl(150, 30%, 3%);
+    --sidebar-foreground: hsl(45, 20%, 95%);
+    --secondary-foreground: hsl(150, 30%, 3%);
+    --destructive-foreground: hsl(0, 0%, 100%);
+    --sidebar-accent-foreground: hsl(48, 90%, 55%);
+    --sidebar-primary-foreground: hsl(150, 30%, 3%);
+  }
 }
 
-/* la barra della seduta e' fissa in basso su mobile: lascio spazio sotto */
+@theme inline {
+  --color-card: var(--card);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-popover: var(--popover);
+  --color-primary: var(--primary);
+  --color-sidebar: var(--sidebar);
+  --color-secondary: var(--secondary);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-card-foreground: var(--card-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
+  --font-sans: var(--carattere-testo), Outfit, system-ui, sans-serif;
+  --font-mono: var(--carattere-mono), "JetBrains Mono", monospace;
+  --radius-tema: var(--radius);
+
+  /* Le 5 fasi come progressione dentro la stessa tavolozza: si parte caldi
+     (riscaldamento) e si arriva al verde pieno (partita). Le tinte sono
+     ricavate con color-mix dal fondo, cosi' funzionano anche al buio. */
+  --color-fase1: var(--chart-5);
+  --color-fase2: var(--chart-2);
+  --color-fase3: var(--chart-1);
+  --color-fase4: var(--fase4-pieno);
+  --color-fase5: var(--muted-foreground);
+
+  --color-fase1-testo: var(--fase1-testo);
+  --color-fase2-testo: var(--fase2-testo);
+  --color-fase3-testo: var(--fase3-testo);
+  --color-fase4-testo: var(--fase4-testo);
+  --color-fase5-testo: var(--fase5-testo);
+}
+
+/* i toni testo delle fasi 1-2 vanno scuriti: arancio e giallo puri non
+   reggono il contrasto su carta chiara */
+:root {
+  --fase4-pieno: hsl(150, 60%, 22%);
+  --fase1-testo: hsl(25, 80%, 38%);
+  --fase2-testo: hsl(40, 85%, 30%);
+  --fase3-testo: hsl(142, 76%, 28%);
+  --fase4-testo: hsl(150, 60%, 15%);
+  --fase5-testo: var(--muted-foreground);
+}
+
+.dark {
+  --fase4-pieno: hsl(160, 65%, 42%);
+  --fase1-testo: hsl(25, 90%, 65%);
+  --fase2-testo: hsl(48, 90%, 60%);
+  --fase3-testo: hsl(142, 70%, 55%);
+  --fase4-testo: hsl(160, 70%, 55%);
+  --fase5-testo: var(--muted-foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --fase4-pieno: hsl(160, 65%, 42%);
+  --fase1-testo: hsl(25, 90%, 65%);
+    --fase2-testo: hsl(48, 90%, 60%);
+    --fase3-testo: hsl(142, 70%, 55%);
+    --fase4-testo: hsl(160, 70%, 55%);
+    --fase5-testo: var(--muted-foreground);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    letter-spacing: var(--letter-spacing);
+    font-synthesis-weight: none;
+  }
+}
+
+@layer utilities {
+  /* etichettine in maiuscoletto spaziato: il tono del modulo cartaceo */
+  .etichetta {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  /* numeri: minuti, numero di fase. Il mono tiene le cifre in colonna. */
+  .cifre {
+    font-family: var(--carattere-mono), "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .titolo {
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  .ombra-tema {
+    box-shadow: var(--shadow-offset-x) var(--shadow-offset-y)
+      var(--shadow-blur) var(--shadow-spread)
+      color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+  }
+
+  .tinta-fase-1 { background: color-mix(in oklab, var(--chart-5) 13%, var(--card)); }
+  .tinta-fase-2 { background: color-mix(in oklab, var(--chart-2) 16%, var(--card)); }
+  .tinta-fase-3 { background: color-mix(in oklab, var(--chart-1) 12%, var(--card)); }
+  .tinta-fase-4 { background: color-mix(in oklab, var(--chart-3) 12%, var(--card)); }
+  .tinta-fase-5 { background: var(--muted); }
+}
+
 .spazio-barra {
   padding-bottom: 6.5rem;
 }
 
 @media (min-width: 1024px) {
   .spazio-barra {
-    padding-bottom: 2rem;
+    padding-bottom: 2.5rem;
   }
 }
 
-/* ---- stampa: si stampa solo il modulo, niente interfaccia ---- */
+/* ---- stampa: esce solo il modulo, niente interfaccia ---- */
 @media print {
   @page {
     size: A4;
@@ -40,6 +307,7 @@ body {
   html,
   body {
     background: #fff;
+    color: #000;
   }
 
   .no-stampa {

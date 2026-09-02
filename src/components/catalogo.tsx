@@ -5,12 +5,13 @@ import {
   contaFiltriAttivi,
   filtra,
   FILTRI_VUOTI,
+  indiceRicerca,
   type EsercizioLista,
   type Filtri,
 } from "@/lib/dati";
 import { ETICHETTA_CATEGORIA, ETICHETTA_OBIETTIVO, SLOT } from "@/lib/fasi";
 import type { Categoria, Materiale } from "@/lib/tipi";
-import { CardEsercizio } from "./card-esercizio";
+import { SchedaEsercizio } from "./scheda-esercizio";
 
 const MATERIALI: Materiale[] = [
   "palloni",
@@ -31,22 +32,23 @@ function Gruppo({
   children: React.ReactNode;
 }) {
   return (
-    <div className="border-t border-stone-200 py-4 first:border-t-0 first:pt-0">
-      <h3 className="mb-2 text-[11px] font-bold tracking-wider text-stone-400 uppercase">
-        {titolo}
-      </h3>
+    <div className="border-t border-border pt-4 pb-4 first:border-t-0 first:pt-0">
+      <h3 className="etichetta mb-2">{titolo}</h3>
       {children}
     </div>
   );
 }
 
-function Pillola({
+/** riga di filtro: un rettangolo con la barretta a sinistra, non una pillola */
+function Voce({
   attiva,
   onClick,
+  colore,
   children,
 }: {
   attiva: boolean;
   onClick: () => void;
+  colore?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -54,12 +56,15 @@ function Pillola({
       type="button"
       onClick={onClick}
       aria-pressed={attiva}
-      className={`rounded-lg border px-2.5 py-1.5 text-left text-[13px] font-medium transition ${
-        attiva
-          ? "border-campo-600 bg-campo-50 text-campo-800"
-          : "border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:bg-stone-50"
+      className={`flex w-full items-center gap-2 py-1.5 text-left text-[14px] transition ${
+        attiva ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground"
       }`}
     >
+      <span
+        className={`h-3.5 w-[3px] shrink-0 rounded-full ${
+          colore ?? "bg-primary"
+        } ${attiva ? "opacity-100" : "opacity-25"}`}
+      />
       {children}
     </button>
   );
@@ -69,63 +74,76 @@ export function Catalogo({ esercizi }: { esercizi: EsercizioLista[] }) {
   const [f, setF] = useState<Filtri>(FILTRI_VUOTI);
   const [apertoMobile, setApertoMobile] = useState(false);
 
-  const risultati = useMemo(() => filtra(esercizi, f), [esercizi, f]);
+  // normalizzare 100 testi a ogni battuta sarebbe uno spreco: si fa una volta
+  const indici = useMemo(
+    () => new Map(esercizi.map((e) => [e.id, indiceRicerca(e)])),
+    [esercizi],
+  );
+  const risultati = useMemo(
+    () => filtra(esercizi, f, indici),
+    [esercizi, f, indici],
+  );
   const attivi = contaFiltriAttivi(f);
-
   const set = (patch: Partial<Filtri>) => setF((v) => ({ ...v, ...patch }));
 
   const pannello = (
-    <div className="space-y-0">
+    <>
       <Gruppo titolo="Fase della seduta">
-        <div className="grid gap-1.5">
-          {SLOT.filter((s) => s.accetta.length > 0).map((s) => (
-            <Pillola
-              key={s.id}
-              attiva={f.slot === s.id}
-              onClick={() => set({ slot: f.slot === s.id ? null : s.id })}
-            >
-              <span className="mr-1.5 text-stone-400">{s.n}</span>
-              {s.label}
-            </Pillola>
-          ))}
-        </div>
+        {SLOT.filter((s) => s.accetta.length > 0).map((s) => (
+          <Voce
+            key={s.id}
+            attiva={f.slot === s.id}
+            colore={s.pieno}
+            onClick={() => set({ slot: f.slot === s.id ? null : s.id })}
+          >
+            <span className="cifre mr-0.5 text-muted-foreground">{s.n}</span>
+            {s.label}
+          </Voce>
+        ))}
       </Gruppo>
 
       <Gruppo titolo="Categoria">
-        <div className="grid grid-cols-3 gap-1.5">
-          {(Object.keys(ETICHETTA_CATEGORIA) as Categoria[]).map((c) => (
-            <Pillola
+        <div className="flex overflow-hidden rounded-xl border border-border">
+          {(Object.keys(ETICHETTA_CATEGORIA) as Categoria[]).map((c, i) => (
+            <button
               key={c}
-              attiva={f.categoria === c}
+              type="button"
+              aria-pressed={f.categoria === c}
               onClick={() => set({ categoria: f.categoria === c ? null : c })}
+              className={`flex-1 py-1.5 text-[13px] transition ${
+                i > 0 ? "border-l border-border" : ""
+              } ${
+                f.categoria === c
+                  ? "bg-primary font-semibold text-primary-foreground"
+                  : "bg-card text-muted-foreground hover:bg-muted"
+              }`}
             >
-              {c === "13+" ? "13+" : `${c} anni`}
-            </Pillola>
+              {c === "13+" ? "13+" : c}
+            </button>
           ))}
         </div>
       </Gruppo>
 
-      <Gruppo titolo="Quanti ragazzi ho stasera">
+      <Gruppo titolo="Ragazzi presenti">
         <div className="flex items-center gap-3">
           <input
             type="range"
             min={4}
             max={24}
-            step={1}
             value={f.giocatori ?? 24}
             onChange={(e) => set({ giocatori: Number(e.target.value) })}
-            className="h-1.5 flex-1 accent-campo-600"
+            className="h-1 flex-1 accent-primary"
             aria-label="Numero di giocatori disponibili"
           />
-          <span className="w-16 shrink-0 text-right text-[13px] font-semibold text-stone-700">
-            {f.giocatori === null ? "tutti" : `${f.giocatori}`}
+          <span className="cifre w-9 shrink-0 text-right text-[15px]">
+            {f.giocatori === null ? "—" : f.giocatori}
           </span>
         </div>
         {f.giocatori !== null && (
           <button
             type="button"
             onClick={() => set({ giocatori: null })}
-            className="mt-1.5 text-[12px] text-stone-500 underline hover:text-stone-800"
+            className="mt-1 text-[12px] text-muted-foreground underline hover:text-foreground"
           >
             togli il filtro
           </button>
@@ -133,54 +151,57 @@ export function Catalogo({ esercizi }: { esercizi: EsercizioLista[] }) {
       </Gruppo>
 
       <Gruppo titolo="Obiettivo">
-        <div className="grid gap-1.5">
-          {Object.entries(ETICHETTA_OBIETTIVO).map(([k, label]) => (
-            <Pillola
-              key={k}
-              attiva={f.obiettivo === k}
-              onClick={() => set({ obiettivo: f.obiettivo === k ? null : k })}
-            >
-              {label}
-            </Pillola>
-          ))}
-        </div>
+        {Object.entries(ETICHETTA_OBIETTIVO).map(([k, label]) => (
+          <Voce
+            key={k}
+            attiva={f.obiettivo === k}
+            onClick={() => set({ obiettivo: f.obiettivo === k ? null : k })}
+          >
+            {label}
+          </Voce>
+        ))}
       </Gruppo>
 
       <Gruppo titolo="Materiale che ho">
-        <div className="grid grid-cols-2 gap-1.5">
+        <div className="grid grid-cols-2 gap-x-3">
           {MATERIALI.map((m) => (
-            <Pillola
+            <label
               key={m}
-              attiva={f.materiali.includes(m)}
-              onClick={() =>
-                set({
-                  materiali: f.materiali.includes(m)
-                    ? f.materiali.filter((x) => x !== m)
-                    : [...f.materiali, m],
-                })
-              }
+              className="flex cursor-pointer items-center gap-2 py-1 text-[13.5px] text-muted-foreground hover:text-foreground"
             >
+              <input
+                type="checkbox"
+                checked={f.materiali.includes(m)}
+                onChange={() =>
+                  set({
+                    materiali: f.materiali.includes(m)
+                      ? f.materiali.filter((x) => x !== m)
+                      : [...f.materiali, m],
+                  })
+                }
+                className="accent-primary"
+              />
               {m}
-            </Pillola>
+            </label>
           ))}
         </div>
-        <p className="mt-2 text-[12px] leading-snug text-stone-400">
-          Selezionane uno o piu': restano solo gli esercizi che non chiedono
-          altro materiale.
+        <p className="mt-2 text-[12px] leading-snug text-muted-foreground/80">
+          Restano solo gli esercizi che non chiedono altro materiale.
         </p>
       </Gruppo>
-    </div>
+    </>
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6">
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+    <div className="mx-auto max-w-7xl px-4 py-8">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-bold tracking-tight text-stone-900">
-            Catalogo esercizi
+          <h1 className="titolo text-[38px] leading-none font-bold tracking-tight">
+            Esercizi
           </h1>
-          <p className="mt-0.5 text-sm text-stone-500">
-            {risultati.length} di {esercizi.length} esercizi
+          <p className="mt-1.5 text-[14px] text-muted-foreground">
+            <span className="cifre text-foreground">{risultati.length}</span> di{" "}
+            {esercizi.length} schede
             {attivi > 0 && " con i filtri attivi"}
           </p>
         </div>
@@ -191,61 +212,54 @@ export function Catalogo({ esercizi }: { esercizi: EsercizioLista[] }) {
             value={f.cerca}
             onChange={(e) => set({ cerca: e.target.value })}
             placeholder="Cerca: 1vs1, possesso, guida…"
-            className="w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm outline-none placeholder:text-stone-400 focus:border-campo-600 sm:w-64"
+            className="w-full rounded-xl border border-border bg-card px-3 py-2 text-[14px] outline-none placeholder:text-muted-foreground/60 focus:border-primary sm:w-64"
           />
           <button
             type="button"
             onClick={() => setApertoMobile((v) => !v)}
-            className="shrink-0 rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm font-medium text-stone-700 lg:hidden"
+            className="titolo shrink-0 rounded-xl border border-border bg-card px-3 py-2 text-[14px] font-semibold tracking-wide uppercase lg:hidden"
           >
-            Filtri{attivi > 0 && ` (${attivi})`}
+            Filtri{attivi > 0 && ` · ${attivi}`}
           </button>
         </div>
       </div>
 
-      <div className="flex gap-6">
+      <div className="flex gap-8">
         <aside
-          className={`${
-            apertoMobile ? "block" : "hidden"
-          } shrink-0 lg:block lg:w-60`}
+          className={`${apertoMobile ? "block" : "hidden"} shrink-0 lg:block lg:w-56`}
         >
-          <div className="rounded-xl border border-stone-200 bg-white p-4 lg:sticky lg:top-20">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-sm font-semibold text-stone-900">
-                Filtri
-              </span>
-              {attivi > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setF(FILTRI_VUOTI)}
-                  className="text-[12px] font-medium text-campo-700 underline"
-                >
-                  azzera
-                </button>
-              )}
-            </div>
+          <div className="lg:sticky lg:top-24">
+            {attivi > 0 && (
+              <button
+                type="button"
+                onClick={() => setF(FILTRI_VUOTI)}
+                className="etichetta mb-3 underline hover:text-foreground"
+              >
+                Azzera i filtri
+              </button>
+            )}
             {pannello}
           </div>
         </aside>
 
         <div className="min-w-0 flex-1">
           {risultati.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-stone-300 bg-white p-10 text-center">
-              <p className="font-medium text-stone-700">
-                Nessun esercizio con questi filtri.
+            <div className="rounded-2xl border border-dashed border-border bg-card p-12 text-center">
+              <p className="titolo text-[20px] font-semibold">
+                Nessun esercizio con questi filtri
               </p>
               <button
                 type="button"
                 onClick={() => setF(FILTRI_VUOTI)}
-                className="mt-3 rounded-lg bg-stone-900 px-4 py-2 text-sm font-semibold text-white"
+                className="mt-3 rounded-xl bg-foreground px-4 py-2 text-[14px] font-semibold text-primary-foreground"
               >
                 Azzera i filtri
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {risultati.map((e) => (
-                <CardEsercizio key={e.id} e={e} />
+              {risultati.map((e, i) => (
+                <SchedaEsercizio key={e.id} e={e} indice={i} />
               ))}
             </div>
           )}

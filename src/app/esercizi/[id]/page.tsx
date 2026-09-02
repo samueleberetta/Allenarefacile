@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ESERCIZI, esercizioDi } from "@/lib/dati";
 import { ETICHETTA_CATEGORIA, ETICHETTA_OBIETTIVO } from "@/lib/fasi";
-import { ChipFase } from "@/components/card-esercizio";
+import { EtichettaFase } from "@/components/scheda-esercizio";
 import { BottoneAggiungi } from "@/components/bottone-aggiungi";
 
 export function generateStaticParams() {
@@ -29,10 +29,10 @@ function Sezione({
   if (!testo) return null;
   return (
     <section>
-      <h2 className="mb-1.5 text-[11px] font-bold tracking-wider text-stone-400 uppercase">
+      <h2 className="etichetta mb-1.5">
         {titolo}
       </h2>
-      <p className="text-[15px] leading-relaxed whitespace-pre-line text-stone-700">
+      <p className="text-[15px] leading-relaxed whitespace-pre-line text-foreground">
         {testo}
       </p>
     </section>
@@ -51,13 +51,13 @@ export default async function Pagina({
     <div className="mx-auto max-w-5xl px-4 py-6">
       <Link
         href="/"
-        className="mb-4 inline-block text-sm font-medium text-stone-500 hover:text-stone-900"
+        className="etichetta mb-5 inline-block hover:text-foreground"
       >
         ← Torna al catalogo
       </Link>
 
       <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-        <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+        <div className="overflow-hidden rounded-[var(--radius)] border border-border bg-card">
           <Image
             src={e.schema}
             alt={`Schema dell'esercizio ${e.titolo}`}
@@ -70,34 +70,34 @@ export default async function Pagina({
 
         <div className="space-y-5">
           <div>
-            <ChipFase fase={e.fase} />
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-stone-900">
+            <EtichettaFase fase={e.fase} />
+            <h1 className="titolo mt-1 text-[34px] leading-none font-bold tracking-tight">
               {e.titolo}
             </h1>
           </div>
 
-          <dl className="grid grid-cols-2 gap-3 rounded-xl border border-stone-200 bg-white p-4 text-sm sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-3 rounded-[var(--radius)] border border-border bg-card p-4 text-sm sm:grid-cols-4">
             <div>
-              <dt className="text-[11px] tracking-wider text-stone-400 uppercase">
+              <dt className="etichetta">
                 Durata
               </dt>
-              <dd className="mt-0.5 font-semibold text-stone-900">
+              <dd className="cifre mt-0.5 text-[17px]">
                 {e.durata_min}′
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] tracking-wider text-stone-400 uppercase">
+              <dt className="etichetta">
                 Giocatori
               </dt>
-              <dd className="mt-0.5 font-semibold text-stone-900">
+              <dd className="cifre mt-0.5 text-[17px]">
                 {e.giocatori_min === null ? "liberi" : `da ${e.giocatori_min}`}
               </dd>
             </div>
             <div className="col-span-2">
-              <dt className="text-[11px] tracking-wider text-stone-400 uppercase">
+              <dt className="etichetta">
                 Categoria
               </dt>
-              <dd className="mt-0.5 font-semibold text-stone-900">
+              <dd className="cifre mt-0.5 text-[17px]">
                 {e.categorie.map((c) => ETICHETTA_CATEGORIA[c]).join(" · ")}
               </dd>
             </div>
@@ -111,14 +111,14 @@ export default async function Pagina({
 
           {e.materiali.length > 0 && (
             <section>
-              <h2 className="mb-1.5 text-[11px] font-bold tracking-wider text-stone-400 uppercase">
+              <h2 className="etichetta mb-1.5">
                 Materiale
               </h2>
               <div className="flex flex-wrap gap-1.5">
                 {e.materiali.map((m) => (
                   <span
                     key={m}
-                    className="rounded-full bg-stone-100 px-2.5 py-1 text-[13px] text-stone-700"
+                    className="rounded-full bg-muted px-2.5 py-1 text-[13px] text-foreground"
                   >
                     {m}
                   </span>
@@ -129,14 +129,14 @@ export default async function Pagina({
 
           {e.obiettivi.length > 0 && (
             <section>
-              <h2 className="mb-1.5 text-[11px] font-bold tracking-wider text-stone-400 uppercase">
+              <h2 className="etichetta mb-1.5">
                 Aree di lavoro
               </h2>
               <div className="flex flex-wrap gap-1.5">
                 {e.obiettivi.map((o) => (
                   <span
                     key={o}
-                    className="rounded-full bg-stone-100 px-2.5 py-1 text-[13px] text-stone-700"
+                    className="rounded-full bg-muted px-2.5 py-1 text-[13px] text-foreground"
                   >
                     {ETICHETTA_OBIETTIVO[o] ?? o}
                   </span>
@@ -145,7 +145,7 @@ export default async function Pagina({
             </section>
           )}
 
-          <p className="border-t border-stone-200 pt-4 text-[12px] text-stone-400">
+          <p className="border-t border-border pt-4 text-[12px] text-muted-foreground">
             Fonte: {e.fonte} — dispense corso allenatori CSI
             {e.da_rivedere.length > 0 && (
               <> · dati dedotti dal testo: {e.da_rivedere.join(", ")}</>

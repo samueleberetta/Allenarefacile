@@ -4,55 +4,78 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSeduta } from "@/lib/seduta";
 
+/* segno del campo: due linee e il cerchio di centro. Un marchio del mestiere,
+   non un'emoji dentro un quadratino. */
+function Segno() {
+  return (
+    <svg
+      viewBox="0 0 28 20"
+      aria-hidden
+      className="h-5 w-7 text-primary"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+    >
+      <rect x="0.8" y="0.8" width="26.4" height="18.4" rx="1.5" />
+      <path d="M14 1v18" />
+      <circle cx="14" cy="10" r="3.6" />
+      <path d="M0.8 6.5h4v7h-4M27.2 6.5h-4v7h4" />
+    </svg>
+  );
+}
+
 export function Intestazione() {
   const { seduta, pronta } = useSeduta();
   const percorso = usePathname();
   const n = seduta.voci.length;
 
-  const voce = (href: string, testo: string, attivo: boolean) => (
+  const attivo = (href: string) =>
+    href === "/" ? percorso === "/" : percorso.startsWith(href);
+
+  const voce = (href: string, testo: string) => (
     <Link
       href={href}
-      className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
-        attivo
-          ? "bg-campo-100 text-campo-800"
-          : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+      className={`titolo relative py-1 text-[15px] font-semibold tracking-wide uppercase transition ${
+        attivo(href)
+          ? "text-foreground"
+          : "text-muted-foreground hover:text-foreground"
       }`}
     >
       {testo}
+      {attivo(href) && (
+        <span className="absolute inset-x-0 -bottom-px h-0.5 bg-primary" />
+      )}
     </Link>
   );
 
   return (
-    <header className="no-stampa sticky top-0 z-40 border-b border-stone-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4">
-        <Link href="/" className="mr-auto flex items-center gap-2">
-          <span
-            aria-hidden
-            className="grid h-8 w-8 place-items-center rounded-lg bg-campo-600 text-base"
-          >
-            ⚽
-          </span>
-          <span className="text-[15px] font-bold tracking-tight text-stone-900">
-            Allenare<span className="text-campo-600">Facile</span>
+    <header className="no-stampa sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4">
+        <Link href="/" className="mr-auto flex items-center gap-2.5">
+          <Segno />
+          <span className="titolo text-[19px] leading-none font-bold tracking-[0.02em] uppercase">
+            Allenare<span className="text-primary">Facile</span>
           </span>
         </Link>
 
-        {voce("/", "Esercizi", percorso === "/")}
+        {voce("/", "Esercizi")}
 
         <Link
           href="/allenamento"
-          className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
-            percorso.startsWith("/allenamento")
-              ? "bg-campo-100 text-campo-800"
-              : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+          className={`titolo relative flex items-center gap-2 py-1 text-[15px] font-semibold tracking-wide uppercase transition ${
+            attivo("/allenamento")
+              ? "text-foreground"
+              : "text-muted-foreground hover:text-foreground"
           }`}
         >
-          <span className="hidden sm:inline">Il mio allenamento</span>
-          <span className="sm:hidden">Seduta</span>
+          La seduta
           {pronta && n > 0 && (
-            <span className="grid h-5 min-w-5 place-items-center rounded-full bg-campo-600 px-1.5 text-xs font-bold text-white">
+            <span className="cifre grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-[12px] text-primary-foreground">
               {n}
             </span>
+          )}
+          {attivo("/allenamento") && (
+            <span className="absolute inset-x-0 -bottom-px h-0.5 bg-primary" />
           )}
         </Link>
       </div>
