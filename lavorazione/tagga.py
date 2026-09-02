@@ -97,6 +97,30 @@ def pulisci(testo):
     return re.sub(r"\n{3,}", "\n\n", "\n".join(fuori)).strip()
 
 
+def riflusso(testo):
+    """rimette insieme le righe spezzate dall'impaginazione della slide.
+
+    Nel PDF ogni riga e' un a capo: letto in una colonna stretta il testo
+    risulta tutto frastagliato. Unisco le righe che continuano la frase e
+    tengo a capo solo gli elenchi e le frasi concluse.
+    """
+    if not testo:
+        return testo
+    fuori = []
+    for riga in testo.split("\n"):
+        r = riga.strip()
+        if not r:
+            continue
+        elenco = re.match(r"^([-–—•·]|\d+[.)]|[a-z][.)])\s", r)
+        if (fuori and not elenco
+                and not re.search(r"[.:;!?]$", fuori[-1])
+                and not re.match(r"^[A-Z ]{6,}$", r)):
+            fuori[-1] += " " + r
+        else:
+            fuori.append(r)
+    return "\n".join(fuori)
+
+
 def sezioni(testo):
     """spezza il testo nei blocchi OBIETTIVO / SVOLGIMENTO / VARIANTI / ..."""
     parti, corrente, buf = {}, "_intestazione", []
@@ -268,9 +292,9 @@ for e in grezzo:
         "numero": num.group(1).strip() if num else None,
         "fase": e["fase"],
         "fase_label": FASI_LABEL[e["fase"]],
-        "obiettivo": obiet,
-        "svolgimento": svolg,
-        "varianti": var,
+        "obiettivo": riflusso(obiet),
+        "svolgimento": riflusso(svolg),
+        "varianti": riflusso(var),
         "categorie": categoria(testo, e["fase"]),
         "giocatori_min": gmin,
         "giocatori_max": gmax,
