@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --color-campo-50: #f0fdf4;
+  --color-campo-100: #dcfce7;
+  --color-campo-600: #14804a;
+  --color-campo-700: #0f6139;
+  --color-campo-800: #0c4c2d;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #fafaf9;
+  color: #1c1917;
+}
+
+/* la barra della seduta e' fissa in basso su mobile: lascio spazio sotto */
+.spazio-barra {
+  padding-bottom: 6.5rem;
+}
+
+@media (min-width: 1024px) {
+  .spazio-barra {
+    padding-bottom: 2rem;
+  }
+}
+
+/* ---- stampa: si stampa solo il modulo, niente interfaccia ---- */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+  }
+
+  .no-stampa {
+    display: none !important;
+  }
+
+  .spazio-barra {
+    padding-bottom: 0;
+  }
+
+  .foglio {
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .blocco-fase {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}

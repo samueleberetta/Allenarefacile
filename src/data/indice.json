@@ -1,0 +1,1661 @@
+[
+{
+"id": "d1p010",
+"titolo": "Orientamento",
+"fase": "motoria",
+"fase_label": "Preparazione motoria",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p011",
+"titolo": "Orientamento",
+"fase": "motoria",
+"fase_label": "Preparazione motoria",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p012",
+"titolo": "Ritmo",
+"fase": "motoria",
+"fase_label": "Preparazione motoria",
+"numero": null,
+"durata_min": 15,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p013",
+"titolo": "Ritmo",
+"fase": "motoria",
+"fase_label": "Preparazione motoria",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"palloni"
+],
+"giocatori_min": 2,
+"giocatori_max": 20
+},
+{
+"id": "d1p014",
+"titolo": "Differenziazione",
+"fase": "motoria",
+"fase_label": "Preparazione motoria",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"cinesini",
+"palloni"
+],
+"giocatori_min": 2,
+"giocatori_max": 20
+},
+{
+"id": "d1p015",
+"titolo": "Reazione",
+"fase": "motoria",
+"fase_label": "Preparazione motoria",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d1p017",
+"titolo": "Equilibrio",
+"fase": "motoria",
+"fase_label": "Preparazione motoria",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"palloni"
+],
+"giocatori_min": 2,
+"giocatori_max": 20
+},
+{
+"id": "d1p018",
+"titolo": "Equilibrio",
+"fase": "motoria",
+"fase_label": "Preparazione motoria",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"palloni"
+],
+"giocatori_min": 2,
+"giocatori_max": 20
+},
+{
+"id": "d1p023",
+"titolo": "Rapidita'",
+"fase": "motoria",
+"fase_label": "Preparazione motoria",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"cinesini"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p024",
+"titolo": "Velocita' e Rapidita'",
+"fase": "motoria",
+"fase_label": "Preparazione motoria",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"cerchi",
+"cinesini",
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p025",
+"titolo": "Forza e Velocita'",
+"fase": "motoria",
+"fase_label": "Preparazione motoria",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"conetti"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p029",
+"titolo": "Resistenza Specifica",
+"fase": "motoria",
+"fase_label": "Preparazione motoria",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"cinesini",
+"palloni"
+],
+"giocatori_min": 8,
+"giocatori_max": 12
+},
+{
+"id": "d1p041",
+"titolo": "Il Forziere",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p042",
+"titolo": "I 4 Castelli",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": "4",
+"durata_min": 15,
+"materiali": [
+"cerchi",
+"palloni"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d1p043",
+"titolo": "Conquisto i Castelli",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"conetti",
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p044",
+"titolo": "Traffico",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p045",
+"titolo": "Guida a Difficolta' Crescenti",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"palloni"
+],
+"giocatori_min": 6,
+"giocatori_max": 25
+},
+{
+"id": "d1p046",
+"titolo": "Il Semaforo",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"cinesini",
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d1p047",
+"titolo": "Capitan Uncino",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p048",
+"titolo": "Partita con Porte a Triangolo",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"porte"
+],
+"giocatori_min": 12,
+"giocatori_max": 16
+},
+{
+"id": "d1p049",
+"titolo": "Le Bandierine",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"cinesini",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p050",
+"titolo": "Guida e Passeggero",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 2,
+"giocatori_max": 20
+},
+{
+"id": "d1p051",
+"titolo": "Torello Cognitivo",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"casacche",
+"cerchi",
+"cinesini",
+"palloni"
+],
+"giocatori_min": 6,
+"giocatori_max": 25
+},
+{
+"id": "d1p052",
+"titolo": "4 Squadre e 8 Palloni",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"casacche",
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p053",
+"titolo": "Palla Volante",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p054",
+"titolo": "Ritmato a Squadre",
+"fase": "gioco_iniziale",
+"fase_label": "Gioco iniziale / riscaldamento",
+"numero": null,
+"durata_min": 15,
+"materiali": [
+"palloni"
+],
+"giocatori_min": 6,
+"giocatori_max": 25
+},
+{
+"id": "d1p060",
+"titolo": "Esercitazione analitica",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"cerchi",
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p061",
+"titolo": "Esercitazione analitica",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": 2,
+"giocatori_max": 20
+},
+{
+"id": "d1p062",
+"titolo": "Palleggio in Movimento",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p063",
+"titolo": "“gatto e Topo”",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p064",
+"titolo": "La Gimkana",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p065",
+"titolo": "“il Labirinto Colorato”",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d1p066",
+"titolo": "“guida Nel Quadrato Coerver Coaching”",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"conetti",
+"palloni"
+],
+"giocatori_min": 2,
+"giocatori_max": 20
+},
+{
+"id": "d1p067",
+"titolo": "“passaggi a Coppie o Terne”",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p069",
+"titolo": "“esercitazione Tecnica a 5 Giocatori”",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p070",
+"titolo": "Esercitazione analitica",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p071",
+"titolo": "Esercitazione analitica",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [],
+"giocatori_min": 2,
+"giocatori_max": 20
+},
+{
+"id": "d1p072",
+"titolo": "“lavoro Tecnico Nel Cerchio”",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"cerchi",
+"cinesini",
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p073",
+"titolo": "Bowling",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"conetti",
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p074",
+"titolo": "“gara a Squadre con Passaggio e Tiro”",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p075",
+"titolo": "Percorso e Uno Contro Uno “rubabandiera”",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": "1",
+"durata_min": 20,
+"materiali": [
+"cerchi",
+"conetti",
+"ostacoli",
+"palloni",
+"porte"
+],
+"giocatori_min": 4,
+"giocatori_max": 8
+},
+{
+"id": "d1p076",
+"titolo": "“possesso 2 Squadre Contro Una”",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p077",
+"titolo": "Controllo orientato ad aprire o chiudere",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p078",
+"titolo": "ESERCITAZIONE TECNICA controllo orientato",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p079",
+"titolo": "Il Controllo Orientato",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"cinesini",
+"paletti",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d1p080",
+"titolo": "Il Controllo Orientato",
+"fase": "situazione_analitica",
+"fase_label": "Esercitazione analitica",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p013",
+"titolo": "Tattica individuale o tecnica applicata",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"ostacoli",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p014",
+"titolo": "1vs1 Dalla Parte Dell'attaccante",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d2p015",
+"titolo": "1vs1 Dalla Parte Dell'attaccante",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d2p017",
+"titolo": "1vs1 Dalla Parte del Difensore",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p019",
+"titolo": "1vs1 Partiamo Dallo Sparviero",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p020",
+"titolo": "Ecco il Guardiano del Ponte",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p021",
+"titolo": "Il Guardiano del Ponte",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p022",
+"titolo": "Qualche Variante del Guardiano del Ponte",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"conetti",
+"paletti",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p023",
+"titolo": "1 vs 1 Possesso Palla",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"cerchi",
+"palloni"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d2p024",
+"titolo": "1 vs 1 Protezione Palla",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p025",
+"titolo": "Uno Contro Uno",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p026",
+"titolo": "Uno Contro Uno",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p027",
+"titolo": "Uno Contro Uno i Campetti",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"cerchi",
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p028",
+"titolo": "1 vs 1 in Circuito",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d2p029",
+"titolo": "Uno Contro Uno il Bravo Difensore",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 6,
+"giocatori_max": 25
+},
+{
+"id": "d2p030",
+"titolo": "Uno Contro Uno le Sfide",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d2p031",
+"titolo": "UNO CONTRO UNO (con porta e portiere)",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p032",
+"titolo": "UNO CONTRO UNO (con porta e portiere)",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p033",
+"titolo": "UNO CONTRO UNO (con porta e portiere)",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d2p034",
+"titolo": "UNO CONTRO UNO (con porta e portiere)",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"cinesini",
+"palloni",
+"porte"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d2p035",
+"titolo": "UNO CONTRO UNO (con porta e portiere)",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p036",
+"titolo": "UNO CONTRO UNO (con porta e portiere)",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p037",
+"titolo": "UNO CONTRO UNO (con porta e portiere)",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": "6",
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d2p038",
+"titolo": "Due Contro Uno",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": 4,
+"giocatori_max": 8
+},
+{
+"id": "d2p040",
+"titolo": "2vs1 : fondamentali",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 3,
+"giocatori_max": 7
+},
+{
+"id": "d2p042",
+"titolo": "Due Contro Uno",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": 3,
+"giocatori_max": 7
+},
+{
+"id": "d2p043",
+"titolo": "Due Contro Uno",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": "1",
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d2p044",
+"titolo": "Due Contro Uno",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p045",
+"titolo": "Due Contro Uno",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p046",
+"titolo": "Due Contro Uno",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p047",
+"titolo": "Due Contro Uno",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni"
+],
+"giocatori_min": 3,
+"giocatori_max": 7
+},
+{
+"id": "d2p048",
+"titolo": "DUE CONTRO UNO (possesso)",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"cerchi",
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p049",
+"titolo": "DUE CONTRO UNO (porta e portiere)",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d2p050",
+"titolo": "DUE CONTRO UNO (porta e portiere)",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p051",
+"titolo": "DUE CONTRO UNO (porta e portiere)",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [
+"porte"
+],
+"giocatori_min": 3,
+"giocatori_max": 7
+},
+{
+"id": "d2p053",
+"titolo": "PARTITA o GIOCO A TEMA: definizioni",
+"fase": "situazione_di_gioco",
+"fase_label": "Situazione di gioco",
+"numero": null,
+"durata_min": 20,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p058",
+"titolo": "Tattica collettiva : i 5 principi OFFENSIVI",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p059",
+"titolo": "Tattica collettiva : i 5 principi DIFENSIVI",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 6,
+"giocatori_max": 25
+},
+{
+"id": "d2p062",
+"titolo": "Partite a Tema Tecnche",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p063",
+"titolo": "Partite a Tema Tecnche",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": "4",
+"durata_min": 25,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p064",
+"titolo": "Partite a Tema Tecnche",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p065",
+"titolo": "Partite a Tema Tecnche",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"cinesini",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p066",
+"titolo": "Partite a Tema Tecnche",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p067",
+"titolo": "Partite a Tema Tecnche",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"conetti",
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p068",
+"titolo": "Partite a Tema Tecnche",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 4,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p069",
+"titolo": "Partite a Tema Tecnche",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"conetti",
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p070",
+"titolo": "Partite a Tema Tecnche",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"conetti",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p072",
+"titolo": "Partite a Tema Tattiche",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p073",
+"titolo": "Partite a Tema Tattiche",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [],
+"giocatori_min": 2,
+"giocatori_max": 6
+},
+{
+"id": "d2p074",
+"titolo": "Partite a Tema Tattiche",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"porte"
+],
+"giocatori_min": 8,
+"giocatori_max": 12
+},
+{
+"id": "d2p075",
+"titolo": "Lezione 7: Partite a Tema",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": "2",
+"durata_min": 25,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p077",
+"titolo": "Partite a Tema Condizionali",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p078",
+"titolo": "Partite a Tema Condizionali",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d2p079",
+"titolo": "Partite a Tema Condizionali",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"porte"
+],
+"giocatori_min": 6,
+"giocatori_max": 25
+},
+{
+"id": "d2p080",
+"titolo": "Partite a Tema Condizionali",
+"fase": "partita_a_tema",
+"fase_label": "Gioco / partita a tema",
+"numero": null,
+"durata_min": 25,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 6,
+"giocatori_max": 25
+},
+{
+"id": "d3p002",
+"titolo": "Programmazione Annuale",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p003",
+"titolo": "La Seduta di Allenamento per Fasi",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p004",
+"titolo": "Tempo per Competizione Numero dei seduta ragazzi",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p005",
+"titolo": "la durata",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p006",
+"titolo": "LA SEDUTA DI ALLENAMENTO PER FASI: la durata e l'età",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p007",
+"titolo": "LA SEDUTA DI ALLENAMENTO PER FASI: modalità operative",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [],
+"giocatori_min": 2,
+"giocatori_max": 20
+},
+{
+"id": "d3p009",
+"titolo": "Categoria 6 8 Anni",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [
+"conetti",
+"ostacoli",
+"palloni"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p010",
+"titolo": "Seduta di esempio",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p011",
+"titolo": "possesso e ricezione palla",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": 4,
+"giocatori_max": 8
+},
+{
+"id": "d3p012",
+"titolo": "Gioco o Partita a Tema",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [
+"conetti",
+"palloni"
+],
+"giocatori_min": 6,
+"giocatori_max": 10
+},
+{
+"id": "d3p013",
+"titolo": "Partita Libera",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [],
+"giocatori_min": 10,
+"giocatori_max": 14
+},
+{
+"id": "d3p014",
+"titolo": "Categoria 9 12 Anni",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p015",
+"titolo": "Seduta di esempio",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [
+"conetti",
+"palloni",
+"porte"
+],
+"giocatori_min": 8,
+"giocatori_max": 16
+},
+{
+"id": "d3p016",
+"titolo": "Categoria 9 12 Anni",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p017",
+"titolo": "Gioco o Partita a Tema",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p018",
+"titolo": "Partita Libera",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p019",
+"titolo": "CATEGORIA 13 14 ANNI e superiori",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 10,
+"materiali": [
+"ostacoli",
+"palloni"
+],
+"giocatori_min": 6,
+"giocatori_max": 10
+},
+{
+"id": "d3p020",
+"titolo": "Seduta di esempio n.10",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": "10",
+"durata_min": 90,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p021",
+"titolo": "Situazione di Gioco",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [
+"palloni",
+"porte"
+],
+"giocatori_min": 4,
+"giocatori_max": 8
+},
+{
+"id": "d3p022",
+"titolo": "Gioco o Partita a Tema",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [
+"porte"
+],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p023",
+"titolo": "Partita Libera",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 40,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+},
+{
+"id": "d3p024",
+"titolo": "Seduta di esempio",
+"fase": "seduta_esempio",
+"fase_label": "Seduta di esempio",
+"numero": null,
+"durata_min": 90,
+"materiali": [],
+"giocatori_min": null,
+"giocatori_max": null
+}
+]
