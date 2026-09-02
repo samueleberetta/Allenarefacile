@@ -32,7 +32,7 @@ function Gruppo({
   children: React.ReactNode;
 }) {
   return (
-    <div className="border-t border-border pt-4 pb-4 first:border-t-0 first:pt-0">
+    <div className="break-inside-avoid border-t border-border pt-4 pb-4 first:border-t-0 first:pt-0">
       <h3 className="etichetta mb-2">{titolo}</h3>
       {children}
     </div>
@@ -217,17 +217,50 @@ export function Catalogo({ esercizi }: { esercizi: EsercizioLista[] }) {
           <button
             type="button"
             onClick={() => setApertoMobile((v) => !v)}
-            className="titolo shrink-0 rounded-xl border border-border bg-card px-3 py-2 text-[14px] font-semibold tracking-wide uppercase lg:hidden"
+            aria-expanded={apertoMobile}
+            aria-controls="pannello-filtri"
+            className={`titolo shrink-0 rounded-xl border px-3 py-2 text-[14px] font-semibold tracking-wide uppercase transition lg:hidden ${
+              apertoMobile
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-card"
+            }`}
           >
             Filtri{attivi > 0 && ` · ${attivi}`}
           </button>
         </div>
       </div>
 
-      <div className="flex gap-8">
-        <aside
-          className={`${apertoMobile ? "block" : "hidden"} shrink-0 lg:block lg:w-56`}
+      {apertoMobile && (
+        <div
+          id="pannello-filtri"
+          className="mb-6 rounded-[var(--radius)] border border-border bg-card p-4 lg:hidden"
         >
+          <div className="mb-2 flex items-center justify-between">
+            <span className="etichetta">Filtri</span>
+            {attivi > 0 && (
+              <button
+                type="button"
+                onClick={() => setF(FILTRI_VUOTI)}
+                className="etichetta underline hover:text-foreground"
+              >
+                Azzera
+              </button>
+            )}
+          </div>
+          <div className="sm:columns-2 sm:gap-x-8">{pannello}</div>
+          <button
+            type="button"
+            onClick={() => setApertoMobile(false)}
+            className="mt-4 w-full rounded-xl bg-primary py-2.5 text-[14px] font-semibold text-primary-foreground"
+          >
+            Mostra {risultati.length}{" "}
+            {risultati.length === 1 ? "esercizio" : "esercizi"}
+          </button>
+        </div>
+      )}
+
+      <div className="flex gap-8">
+        <aside className="hidden shrink-0 lg:block lg:w-56">
           <div className="lg:sticky lg:top-24">
             {attivi > 0 && (
               <button
