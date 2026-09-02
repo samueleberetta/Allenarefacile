@@ -32,7 +32,7 @@ function Gruppo({
   children: React.ReactNode;
 }) {
   return (
-    <div className="break-inside-avoid border-t border-border pt-4 pb-4 first:border-t-0 first:pt-0">
+    <div className="mb-4 break-inside-avoid border-b border-border/70 pb-4 last:mb-0 last:border-b-0 last:pb-0">
       <h3 className="etichetta mb-2">{titolo}</h3>
       {children}
     </div>
@@ -61,9 +61,9 @@ function Voce({
       }`}
     >
       <span
-        className={`h-3.5 w-[3px] shrink-0 rounded-full ${
+        className={`h-4 w-[3px] shrink-0 rounded-full ${
           colore ?? "bg-primary"
-        } ${attiva ? "opacity-100" : "opacity-25"}`}
+        } ${attiva ? "opacity-100" : "opacity-40"}`}
       />
       {children}
     </button>
@@ -135,8 +135,12 @@ export function Catalogo({ esercizi }: { esercizi: EsercizioLista[] }) {
             className="h-1 flex-1 accent-primary"
             aria-label="Numero di giocatori disponibili"
           />
-          <span className="cifre w-9 shrink-0 text-right text-[15px]">
-            {f.giocatori === null ? "—" : f.giocatori}
+          <span className="w-11 shrink-0 text-right">
+            {f.giocatori === null ? (
+              <span className="text-[13px] text-muted-foreground">tutti</span>
+            ) : (
+              <span className="cifre text-[15px]">{f.giocatori}</span>
+            )}
           </span>
         </div>
         {f.giocatori !== null && (
@@ -233,29 +237,31 @@ export function Catalogo({ esercizi }: { esercizi: EsercizioLista[] }) {
       {apertoMobile && (
         <div
           id="pannello-filtri"
-          className="mb-6 rounded-[var(--radius)] border border-border bg-card p-4 lg:hidden"
+          className="mb-6 rounded-[var(--radius)] border border-border bg-card p-5 lg:hidden"
         >
-          <div className="mb-2 flex items-center justify-between">
-            <span className="etichetta">Filtri</span>
+          <div className="sm:columns-2 sm:gap-x-10 sm:[column-rule:1px_solid_var(--border)]">
+            {pannello}
+          </div>
+
+          <div className="mt-5 flex items-center justify-end gap-3 border-t border-border pt-4">
             {attivi > 0 && (
               <button
                 type="button"
                 onClick={() => setF(FILTRI_VUOTI)}
-                className="etichetta underline hover:text-foreground"
+                className="mr-auto text-[13px] text-muted-foreground underline hover:text-foreground"
               >
-                Azzera
+                Azzera i filtri
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => setApertoMobile(false)}
+              className="rounded-xl bg-primary px-5 py-2.5 text-[14px] font-semibold text-primary-foreground transition hover:opacity-90"
+            >
+              Mostra {risultati.length}{" "}
+              {risultati.length === 1 ? "esercizio" : "esercizi"}
+            </button>
           </div>
-          <div className="sm:columns-2 sm:gap-x-8">{pannello}</div>
-          <button
-            type="button"
-            onClick={() => setApertoMobile(false)}
-            className="mt-4 w-full rounded-xl bg-primary py-2.5 text-[14px] font-semibold text-primary-foreground"
-          >
-            Mostra {risultati.length}{" "}
-            {risultati.length === 1 ? "esercizio" : "esercizi"}
-          </button>
         </div>
       )}
 
