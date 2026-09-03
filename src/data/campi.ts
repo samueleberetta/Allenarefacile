@@ -9,6 +9,62 @@ import type { SpecCampo } from "@/lib/campo";
  * Dove manca lo schema, la scheda continua a mostrare la slide originale.
  */
 export const CAMPI: Record<string, SpecCampo> = {
+  // Orientamento — i quattro lati del campo hanno un nome (punti cardinali o
+  // colori); al richiamo dell'allenatore si esce di corsa da quel lato.
+  d1p011: {
+    didascalia: "Ogni lato ha un nome: al richiamo si esce di corsa da quel lato",
+    segni: [
+      { tipo: "zona", a: [22, 12], largh: 56, alt: 42 },
+      { tipo: "cono", a: [22, 12] },
+      { tipo: "cono", a: [78, 12] },
+      { tipo: "cono", a: [22, 54] },
+      { tipo: "cono", a: [78, 54] },
+
+      { tipo: "nota", a: [50, 7], testo: "NORD" },
+      { tipo: "nota", a: [50, 62], testo: "SUD" },
+      { tipo: "nota", a: [11, 34], testo: "OVEST" },
+      { tipo: "nota", a: [89, 34], testo: "EST" },
+
+      { tipo: "giocatore", a: [38, 26], squadra: "a" },
+      { tipo: "giocatore", a: [52, 22], squadra: "a" },
+      { tipo: "giocatore", a: [62, 32], squadra: "a" },
+      { tipo: "giocatore", a: [42, 40], squadra: "a" },
+      { tipo: "giocatore", a: [58, 44], squadra: "a" },
+    ],
+    tratti: [
+      { tipo: "corsa", da: [38, 22], a: [34, 9] },
+      { tipo: "corsa", da: [52, 18], a: [50, 9] },
+      { tipo: "corsa", da: [62, 28], a: [66, 9] },
+    ],
+  },
+
+  // I 5 principi difensivi — lo scaglionamento: chi affronta il portatore e i
+  // compagni disposti su piu' linee a coprire gli spazi alle sue spalle.
+  d2p059: {
+    didascalia: "Scaglionamento: uno affronta il portatore, gli altri coprono su piu' linee",
+    linee: "meta",
+    segni: [
+      { tipo: "porta", a: [2, 33], lato: "ovest", largh: 18 },
+      { tipo: "giocatore", a: [8, 33], squadra: "portiere", nome: "P" },
+
+      { tipo: "giocatore", a: [72, 33], squadra: "a", nome: "A", conPalla: true },
+      { tipo: "giocatore", a: [84, 18], squadra: "a", nome: "2" },
+      { tipo: "giocatore", a: [84, 48], squadra: "a", nome: "3" },
+
+      { tipo: "giocatore", a: [56, 33], squadra: "b", nome: "1" },
+      { tipo: "giocatore", a: [40, 22], squadra: "b", nome: "2" },
+      { tipo: "giocatore", a: [40, 46], squadra: "b", nome: "3" },
+
+      { tipo: "nota", a: [56, 60], testo: "affronta" },
+      { tipo: "nota", a: [36, 60], testo: "coprono" },
+    ],
+    tratti: [
+      { tipo: "corsa", da: [60, 33], a: [67, 33] },
+      { tipo: "corsa", da: [44, 24], a: [50, 29] },
+      { tipo: "corsa", da: [44, 44], a: [50, 38] },
+    ],
+  },
+
   // Il Forziere — 4 gruppi ai vertici, i palloni al centro, si va a prenderli
   // uno alla volta e si riportano nella propria casa.
   d1p041: {

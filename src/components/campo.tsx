@@ -319,8 +319,11 @@ export function Campo({
           </g>
         )}
         {spec.linee === "meta" && (
+          /* mezzo campo: l'area va appoggiata al lato dove sta la porta, cioe'
+             a ovest, non in cima */
           <g stroke={LINEA} strokeWidth={0.6} fill="none">
-            <rect x={L * 0.3} y={0} width={L * 0.4} height={H * 0.22} />
+            <rect x={0} y={H * 0.2} width={H * 0.3} height={H * 0.6} />
+            <rect x={0} y={H * 0.36} width={H * 0.12} height={H * 0.28} />
           </g>
         )}
 
