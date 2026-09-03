@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { DURATA_SEDUTA, SLOT, useSeduta } from "@/lib/seduta";
+import { SLOT, useSeduta } from "@/lib/seduta";
 import { ETICHETTA_CATEGORIA } from "@/lib/fasi";
 
 export type SchedaStampa = {
@@ -125,7 +125,7 @@ export function Foglio({ schede }: { schede: Record<string, SchedaStampa> }) {
           <Campo etichetta="Data" valore={dataItaliana(seduta.data)} />
           <Campo
             etichetta="Durata"
-            valore={`${minutiTotali}′ / ${DURATA_SEDUTA}′`}
+            valore={`${minutiTotali}′ / ${seduta.durataObiettivo}′`}
           />
           <Campo
             etichetta="Esercizi"

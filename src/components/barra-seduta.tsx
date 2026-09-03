@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { DURATA_SEDUTA, SLOT, useSeduta } from "@/lib/seduta";
+import { SLOT, useSeduta } from "@/lib/seduta";
 
 /**
  * Barra fissa in basso. Deve rispondere a due domande sole, a colpo d'occhio:
@@ -19,8 +19,9 @@ export function BarraSeduta() {
   if (!pronta || seduta.voci.length === 0) return null;
   if (percorso.startsWith("/allenamento")) return null;
 
-  const pieno = Math.min(100, (minutiTotali / DURATA_SEDUTA) * 100);
-  const sforato = minutiTotali > DURATA_SEDUTA;
+  const previsti = seduta.durataObiettivo;
+  const pieno = Math.min(100, (minutiTotali / previsti) * 100);
+  const sforato = minutiTotali > previsti;
 
   // la 5a fase non ha esercizi a catalogo: non ha senso segnalarla come vuota
   const mancanti = SLOT.filter(
@@ -28,7 +29,7 @@ export function BarraSeduta() {
   );
 
   const avviso = sforato
-    ? `sfori di ${minutiTotali - DURATA_SEDUTA}′`
+    ? `sfori di ${minutiTotali - previsti}′`
     : mancanti.length === 0
       ? "tutte le fasi coperte"
       : mancanti.length === 1
@@ -50,7 +51,7 @@ export function BarraSeduta() {
               >
                 {minutiTotali}′
               </span>{" "}
-              di <span className="cifre">{DURATA_SEDUTA}′</span>
+              di <span className="cifre">{previsti}′</span>
             </span>
             <span
               className={`truncate text-[13px] ${
@@ -65,7 +66,7 @@ export function BarraSeduta() {
             role="progressbar"
             aria-valuenow={minutiTotali}
             aria-valuemin={0}
-            aria-valuemax={DURATA_SEDUTA}
+            aria-valuemax={previsti}
             aria-label="Minuti occupati dalla seduta"
             className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-border"
           >

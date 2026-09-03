@@ -20,6 +20,7 @@ const VUOTA: Seduta = {
   titolo: "",
   categoria: null,
   data: oggi(),
+  durataObiettivo: DURATA_SEDUTA,
   obiettivi: "",
   note: "",
   voci: [],
@@ -36,6 +37,7 @@ type Ctx = {
   cambiaDurata: (esercizioId: string, durata: number) => void;
   cambiaSlot: (esercizioId: string, slot: SlotId) => void;
   modifica: (patch: Partial<Seduta>) => void;
+  cambiaDurataObiettivo: (minuti: number) => void;
   svuota: () => void;
   minutiTotali: number;
   materialiTotali: string[];
@@ -141,6 +143,11 @@ export function SedutaProvider({ children }: { children: React.ReactNode }) {
           ),
         })),
       modifica: (patch) => setSeduta((s) => ({ ...s, ...patch })),
+      cambiaDurataObiettivo: (minuti) =>
+        setSeduta((s) => ({
+          ...s,
+          durataObiettivo: Math.max(20, Math.min(180, Math.round(minuti) || DURATA_SEDUTA)),
+        })),
       svuota: () => setSeduta({ ...VUOTA, data: oggi() }),
       minutiTotali,
       materialiTotali,

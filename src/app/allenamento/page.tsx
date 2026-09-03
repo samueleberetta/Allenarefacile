@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { DURATA_SEDUTA, SLOT, useSeduta } from "@/lib/seduta";
+import { SLOT, useSeduta } from "@/lib/seduta";
 import { ETICHETTA_CATEGORIA } from "@/lib/fasi";
 import { indiceDi } from "@/lib/indice";
 import type { Categoria, SlotId } from "@/lib/tipi";
@@ -116,13 +116,15 @@ export default function Pagina() {
     minutiTotali,
     materialiTotali,
     modifica,
+    cambiaDurataObiettivo,
     svuota,
   } = useSeduta();
 
   if (!pronta) return null;
 
   const vuota = seduta.voci.length === 0;
-  const sforato = minutiTotali > DURATA_SEDUTA;
+  const previsti = seduta.durataObiettivo;
+  const sforato = minutiTotali > previsti;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6">
@@ -133,8 +135,8 @@ export default function Pagina() {
           </h1>
           <p className="mt-0.5 text-sm text-muted-foreground">
             {seduta.voci.length} esercizi ·{" "}
-            <span className={sforato ? "font-semibold text-red-600" : ""}>
-              {minutiTotali}′ su {DURATA_SEDUTA}′
+            <span className={sforato ? "font-semibold text-destructive" : ""}>
+              {minutiTotali}′ su {previsti}′
             </span>
           </p>
         </div>
@@ -225,6 +227,41 @@ export default function Pagina() {
                   ))}
                 </select>
               </label>
+            </div>
+
+            <div className="sm:col-span-2">
+              <span className="etichetta">Durata prevista</span>
+              <div className="mt-1 flex flex-wrap items-center gap-2">
+                {[60, 75, 90, 105, 120].map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => cambiaDurataObiettivo(m)}
+                    aria-pressed={previsti === m}
+                    className={`cifre rounded-xl border px-3 py-1.5 text-[14px] transition ${
+                      previsti === m
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-card text-muted-foreground hover:border-primary"
+                    }`}
+                  >
+                    {m}′
+                  </button>
+                ))}
+                <label className="flex items-center gap-2 text-[13px] text-muted-foreground">
+                  <span>altro</span>
+                  <input
+                    type="number"
+                    min={20}
+                    max={180}
+                    step={5}
+                    value={previsti}
+                    onChange={(e) => cambiaDurataObiettivo(Number(e.target.value))}
+                    aria-label="Durata prevista della seduta in minuti"
+                    className="cifre w-20 rounded-xl border border-border px-2 py-1.5 text-[14px] text-foreground outline-none focus:border-primary"
+                  />
+                  <span>minuti</span>
+                </label>
+              </div>
             </div>
 
             <label className="block sm:col-span-2">

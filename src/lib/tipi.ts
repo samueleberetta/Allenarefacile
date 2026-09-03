@@ -58,6 +58,8 @@ export type Seduta = {
   titolo: string;
   categoria: Categoria | null;
   data: string;
+  /** minuti a disposizione: 90 e' solo il valore di partenza */
+  durataObiettivo: number;
   obiettivi: string;
   note: string;
   voci: VoceSeduta[];
