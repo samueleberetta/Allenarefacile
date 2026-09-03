@@ -1,4 +1,6 @@
 import grezzo from "@/data/esercizi.json";
+import { CAMPI } from "@/data/campi";
+import type { SpecCampo } from "./campo";
 import type { Categoria, Esercizio, Materiale } from "./tipi";
 import { SLOT } from "./fasi";
 
@@ -40,6 +42,8 @@ export type EsercizioLista = {
   materiali: Materiale[];
   obiettivi: string[];
   schema: string;
+  /** schema ridisegnato; se manca si ripiega sulla slide originale */
+  campo: SpecCampo | null;
   sezioni: SezioneScheda[];
 };
 
@@ -65,6 +69,7 @@ export function perLista(e: Esercizio): EsercizioLista {
     materiali: e.materiali,
     obiettivi: e.obiettivi,
     schema: e.schema,
+    campo: CAMPI[e.id] ?? null,
     sezioni,
   };
 }

@@ -9,6 +9,7 @@ import type { EsercizioLista } from "@/lib/dati";
 import { ETICHETTA_CATEGORIA, SLOT, slotPredefinito } from "@/lib/fasi";
 import { useSeduta } from "@/lib/seduta";
 import type { FaseId } from "@/lib/tipi";
+import { Campo, LegendaCampo } from "./campo";
 import {
   Dialog,
   DialogContent,
@@ -107,13 +108,19 @@ export function SchedaEsercizio({
           className="relative block h-44 w-full overflow-hidden bg-muted text-left"
           aria-label={`Apri la scheda di ${e.titolo}`}
         >
-          <Image
-            src={`/schemi/thumb/${e.id}.webp`}
-            alt=""
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 360px"
-            className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
-          />
+          {e.campo ? (
+            <span className="flex h-full w-full items-center justify-center p-2 transition-transform duration-300 group-hover:scale-[1.03]">
+              <Campo spec={{ ...e.campo, didascalia: undefined }} adatta />
+            </span>
+          ) : (
+            <Image
+              src={`/schemi/thumb/${e.id}.webp`}
+              alt=""
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 360px"
+              className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+            />
+          )}
           <span
             aria-hidden
             className={`absolute inset-x-0 top-0 h-1 ${slot.pieno}`}
@@ -204,15 +211,24 @@ export function SchedaEsercizio({
             Scheda dell&apos;esercizio {e.titolo}
           </DialogDescription>
 
-          <div className="relative mt-3 h-56 overflow-hidden rounded-xl border border-border bg-muted sm:h-72">
-            <Image
-              src={`/schemi/${e.id}.webp`}
-              alt={`Schema di ${e.titolo}`}
-              fill
-              sizes="(max-width: 640px) 100vw, 640px"
-              className="object-contain"
-            />
-          </div>
+          {e.campo ? (
+            <div className="mt-3 rounded-xl border border-border bg-card p-3">
+              <Campo spec={e.campo} />
+              <div className="mt-2">
+                <LegendaCampo />
+              </div>
+            </div>
+          ) : (
+            <div className="relative mt-3 h-56 overflow-hidden rounded-xl border border-border bg-muted sm:h-72">
+              <Image
+                src={`/schemi/${e.id}.webp`}
+                alt={`Schema di ${e.titolo}`}
+                fill
+                sizes="(max-width: 640px) 100vw, 640px"
+                className="object-contain"
+              />
+            </div>
+          )}
 
           <div className="mt-3 flex flex-wrap gap-1">
             {e.categorie.map((c) => (

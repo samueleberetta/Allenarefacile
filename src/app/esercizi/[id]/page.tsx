@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ESERCIZI, esercizioDi } from "@/lib/dati";
 import { ETICHETTA_CATEGORIA, ETICHETTA_OBIETTIVO } from "@/lib/fasi";
 import { EtichettaFase } from "@/components/scheda-esercizio";
+import { Campo, LegendaCampo } from "@/components/campo";
+import { CAMPI } from "@/data/campi";
 import { BottoneAggiungi } from "@/components/bottone-aggiungi";
 
 export function generateStaticParams() {
@@ -46,6 +48,7 @@ export default async function Pagina({
 }) {
   const e = esercizioDi((await params).id);
   if (!e) notFound();
+  const campo = CAMPI[e.id];
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
@@ -57,15 +60,24 @@ export default async function Pagina({
       </Link>
 
       <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-        <div className="overflow-hidden rounded-[var(--radius)] border border-border bg-card">
-          <Image
-            src={e.schema}
-            alt={`Schema dell'esercizio ${e.titolo}`}
-            width={1100}
-            height={790}
-            priority
-            className="h-auto w-full"
-          />
+        <div className="overflow-hidden rounded-[var(--radius)] border border-border bg-card p-3">
+          {campo ? (
+            <>
+              <Campo spec={campo} />
+              <div className="mt-2">
+                <LegendaCampo />
+              </div>
+            </>
+          ) : (
+            <Image
+              src={e.schema}
+              alt={`Schema dell'esercizio ${e.titolo}`}
+              width={1100}
+              height={790}
+              priority
+              className="h-auto w-full rounded-lg"
+            />
+          )}
         </div>
 
         <div className="space-y-5">
