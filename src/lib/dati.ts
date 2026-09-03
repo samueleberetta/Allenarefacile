@@ -1,6 +1,7 @@
 import grezzo from "@/data/esercizi.json";
 import { CAMPI } from "@/data/campi";
 import type { SpecCampo } from "./campo";
+import { schemaPer } from "./modelli-campo";
 import type { Categoria, Esercizio, Materiale } from "./tipi";
 import { SLOT } from "./fasi";
 
@@ -69,7 +70,8 @@ export function perLista(e: Esercizio): EsercizioLista {
     materiali: e.materiali,
     obiettivi: e.obiettivi,
     schema: e.schema,
-    campo: CAMPI[e.id] ?? null,
+    // gli schemi disegnati a mano vincono su quelli ricavati dal testo
+    campo: CAMPI[e.id] ?? schemaPer(e) ?? null,
     sezioni,
   };
 }

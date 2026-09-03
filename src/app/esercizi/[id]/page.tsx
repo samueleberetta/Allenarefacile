@@ -6,6 +6,7 @@ import { ETICHETTA_CATEGORIA, ETICHETTA_OBIETTIVO } from "@/lib/fasi";
 import { EtichettaFase } from "@/components/scheda-esercizio";
 import { Campo, LegendaCampo } from "@/components/campo";
 import { CAMPI } from "@/data/campi";
+import { schemaPer } from "@/lib/modelli-campo";
 import { BottoneAggiungi } from "@/components/bottone-aggiungi";
 
 export function generateStaticParams() {
@@ -48,7 +49,7 @@ export default async function Pagina({
 }) {
   const e = esercizioDi((await params).id);
   if (!e) notFound();
-  const campo = CAMPI[e.id];
+  const campo = CAMPI[e.id] ?? schemaPer(e);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
